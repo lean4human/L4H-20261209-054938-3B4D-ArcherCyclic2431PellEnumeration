@@ -1,0 +1,103 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For $n\\ge 2$, let $A_n^\\circ(2431;1324)$ be the set of single $n$-cycles $\\pi$ on $\\{1,\\ldots,n\\}$",
+      "id": "permutation-and-orbit",
+      "lean_fragment": "def archerPellCycleWord (p : List ℕ) : List ℕ :=\n  (List.range p.length).map fun i => ((fun x => p.getD (x - 1) 0)^[i]) 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "whose one-line word $\\pi(1),\\ldots,\\pi(n)$ avoids $2431$",
+      "id": "one-line-2431",
+      "lean_fragment": "def archerPellContains2431 (w : List ℕ) : Prop :=\n  ∃ a b c d : Fin w.length,\n    a < b ∧ b < c ∧ c < d ∧ w.get d < w.get a ∧ w.get a < w.get c ∧ w.get c < w.get b",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for which every cyclic rotation of the cycle word $C(\\pi)=(1,\\pi(1),\\ldots,\\pi^{n-1}(1))$ avoids $1324$.",
+      "id": "all-rotations-1324",
+      "lean_fragment": "def archerPellCyclicAvoiders (n : ℕ) : Set (List ℕ) :=\n  {p | p.Perm (List.range' 1 n) ∧\n    (archerPellCycleWord p).Perm (List.range' 1 n) ∧\n    ¬ archerPellContains2431 p ∧\n    ∀ r : Fin n, ¬ archerPellContains1324 ((archerPellCycleWord p).rotate r.val)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "where $P_0=0$, $P_1=1$, and $P_{j+2}=2P_{j+1}+P_j$ for $j\\ge 0$.",
+      "id": "pell-indexing",
+      "lean_fragment": "def archerPellNumber : ℕ → ℕ\n  | 0 => 0\n  | 1 => 1\n  | k + 2 => 2 * archerPellNumber (k + 1) + archerPellNumber k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Determine whether $|A_n^\\circ(2431;1324)|=P_{n-1}$ for every $n\\ge 2$",
+      "id": "exact-count-and-range",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 2 ≤ n → (archerPellCyclicAvoiders n).ncard = archerPellNumber (n - 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-a1d185f9925eb9dd8af735e5ea2b07a20312a2b7",
+  "reading": {
+    "en": {
+      "contribution": "The formal target fixes the exact count for each n ≥ 2, with one counted object per permutation. The singleton case has count one.",
+      "credit": "Kassie Archer, Ethan Borsh, Jensen Bridges, Christina Graves, and Millie Jeske proposed the formula in §4 of arXiv:2408.15000v1. The cited TrureTuring literature record credits Pan’s arXiv:2409.17482 with the later written proof.",
+      "motivation": "The conjecture identifies the enumeration of single cycles subject to simultaneous one-line and circular pattern avoidance with the Pell sequence.",
+      "statement": "For $n\\ge 2$, let $A_n^\\circ(2431;1324)$ be the set of single $n$-cycles $\\pi$ on $\\{1,\\ldots,n\\}$ whose one-line word $\\pi(1),\\ldots,\\pi(n)$ avoids $2431$ and for which every cyclic rotation of the cycle word $C(\\pi)=(1,\\pi(1),\\ldots,\\pi^{n-1}(1))$ avoids $1324$.\n\nDetermine whether $|A_n^\\circ(2431;1324)|=P_{n-1}$ for every $n\\ge 2$, where $P_0=0$, $P_1=1$, and $P_{j+2}=2P_{j+1}+P_j$ for $j\\ge 0$.",
+      "title": "Archer et al.’s Pell-number conjecture for cyclic permutations avoiding (2431; 1324)"
+    },
+    "zh": {
+      "contribution": "形式化目标给出每个 n ≥ 2 的精确计数，每个排列计一次。单点循环的计数为一。",
+      "credit": "Kassie Archer、Ethan Borsh、Jensen Bridges、Christina Graves 和 Millie Jeske 在 arXiv:2408.15000v1 第 4 节提出该公式。所引 TrureTuring 文献档案将后续书面证明归于 Pan 的 arXiv:2409.17482。",
+      "motivation": "原猜想把同时满足单行模式回避和循环模式回避的单个循环排列计数与佩尔数列联系起来。",
+      "statement": "对 $n\\ge 2$，令 $A_n^\\circ(2431;1324)$ 为 $\\{1,\\ldots,n\\}$ 上满足以下条件的单个 $n$-循环 $\\pi$ 的集合。其单行表示 $\\pi(1),\\ldots,\\pi(n)$ 回避模式 $2431$，且循环字 $C(\\pi)=(1,\\pi(1),\\ldots,\\pi^{n-1}(1))$ 的每个循环移位都回避模式 $1324$。\n\n问是否对所有 $n\\ge 2$ 都有 $|A_n^\\circ(2431;1324)|=P_{n-1}$。佩尔数由 $P_0=0$、$P_1=1$ 和对 $j\\ge 0$ 的递推 $P_{j+2}=2P_{j+1}+P_j$ 定义。",
+      "title": "Archer 等人关于 (2431; 1324) 回避的循环排列佩尔数猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-054938-3B4D-ArcherCyclic2431PellEnumeration",
+  "review_scope": {
+    "boundary_cases": "Section 4 leaves the starting size implicit. At n = 1 the only single cycle avoids both length-four patterns, with count one and P₀ = 0. At n = 2 the unique transposition gives P₁ = 1, and at n = 3 both three-cycles give P₂ = 2.",
+    "correspondence": {
+      "conclusion": "The proposition equates the finite set cardinality with the Pell sequence at n−1, using P₀ = 0, P₁ = 1 and the usual Pell recurrence.",
+      "correspondence": "One-line words are in bijection with the source permutations. The orbit criterion, exact pattern rank inequalities and exhaustive rotations select precisely the source class. The equality uses the original sequence index.",
+      "definitions": "The first list test realizes a bijection on [n]. The orbit word starts at 1. The next list test forces that orbit to visit every label. Strictly increasing indices and value comparisons express classical pattern occurrences.",
+      "hypotheses": "The size is a natural number at least two. The counted objects must each be a single cycle and satisfy the stated one-line and all-rotation avoidance conditions.",
+      "reviewer": "site-review-Ui671UrG6okL2YkKVt2a5fsXubkUaYM3HTnNmS1P9Y0",
+      "scope": "This registration covers the (2431, 1324) Pell assertion in the second paragraph of §4. The distinct Tetranacci, Padovan and decreasing-pattern entries have their own avoidance conditions and requested outputs.",
+      "source_statement": "In arXiv:2408.15000v1 §4, printed and PDF p. 15, the authors conjecture that the count for (2431, 1324) is Pell number n−1. Section 1, pp. 1–2, supplies both forms and the all-rotations convention."
+    },
+    "dependencies": "The frozen Lean uses Mathlib List rotation and Set.ncard. The set is a subset of the finite list of permutations of [1, …, n]. The mathematical credit for the later written result follows the cited fixed TrureTuring record.",
+    "domains": "The list test enumerates bijections of the labels 1 through n. Valid image indices are x−1 in a length-n list, so every orbit step remains in the label set and the default entry is unreachable.",
+    "nonvacuity": "For every n ≥ 2 the cycle (1, 2, …, n) qualifies. Its one-line word (2, …, n, 1) has no 2431 occurrence. The circular order of any four labels is a rotation of increasing order and avoids 1324.",
+    "preparer": "site-publication-a1d185f9925eb9dd8af735e5ea2b07a20312a2b7",
+    "reviewer": "site-review-Ui671UrG6okL2YkKVt2a5fsXubkUaYM3HTnNmS1P9Y0",
+    "source_sha256": "dbffe13e769e7ad6b83e4076bb0bcdc2e9d6e82e0a224c6ea2b39efe5994c664",
+    "target_digest": "2ad6cee00ec9ea5e740c85be6e231e82a9304ad37d4d0d68838c7b6ff1becc2a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Kassie Archer",
+      "Ethan Borsh",
+      "Jensen Bridges",
+      "Christina Graves",
+      "Millie Jeske"
+    ],
+    "locator": "§4, p. 15, the Pell-number conjecture for (2431; 1324) in the second paragraph. The notation is defined in §1, p. 2.",
+    "path": "README.md",
+    "prior_credit": "Archer, Borsh, Bridges, Graves, and Jeske proposed the Pell formula in 2024. The fixed TrureTuring literature file Library/PermutationPatterns/archer2024pattern.md (commit 837f9c718ae0607cf45876459311ba4677717d22, lines 35–45) records the count sequence and credits Pan, arXiv:2409.17482, with the subsequent written proof for (2431; 1324).",
+    "revision": "a1d185f9925eb9dd8af735e5ea2b07a20312a2b7",
+    "sha256": "dbffe13e769e7ad6b83e4076bb0bcdc2e9d6e82e0a224c6ea2b39efe5994c664"
+  },
+  "source_digest": "dbffe13e769e7ad6b83e4076bb0bcdc2e9d6e82e0a224c6ea2b39efe5994c664",
+  "sources": {
+    "README.md": {
+      "sha256": "dbffe13e769e7ad6b83e4076bb0bcdc2e9d6e82e0a224c6ea2b39efe5994c664"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.List.Rotate\nimport Mathlib.Data.Set.Card\n\n/-- The standard cycle word of a one-line permutation, obtained by iterating\n    its image map from the label 1. -/\ndef archerPellCycleWord (p : List ℕ) : List ℕ :=\n  (List.range p.length).map fun i => ((fun x => p.getD (x - 1) 0)^[i]) 1\n\n/-- Classical occurrence of 2431 in a word. The positions may have gaps. -/\ndef archerPellContains2431 (w : List ℕ) : Prop :=\n  ∃ a b c d : Fin w.length,\n    a < b ∧ b < c ∧ c < d ∧ w.get d < w.get a ∧ w.get a < w.get c ∧ w.get c < w.get b\n\n/-- Classical occurrence of 1324 in a word. The positions may have gaps. -/\ndef archerPellContains1324 (w : List ℕ) : Prop :=\n  ∃ a b c d : Fin w.length,\n    a < b ∧ b < c ∧ c < d ∧ w.get a < w.get c ∧ w.get c < w.get b ∧ w.get b < w.get d\n\n/-- Single cycles on 1 through n with the two avoidance conditions from §4.\n    The orbit condition makes each one-line permutation a single cycle. -/\ndef archerPellCyclicAvoiders (n : ℕ) : Set (List ℕ) :=\n  {p | p.Perm (List.range' 1 n) ∧\n    (archerPellCycleWord p).Perm (List.range' 1 n) ∧\n    ¬ archerPellContains2431 p ∧\n    ∀ r : Fin n, ¬ archerPellContains1324 ((archerPellCycleWord p).rotate r.val)}\n\n/-- Pell numbers indexed from P₀ = 0 and P₁ = 1. -/\ndef archerPellNumber : ℕ → ℕ\n  | 0 => 0\n  | 1 => 1\n  | k + 2 => 2 * archerPellNumber (k + 1) + archerPellNumber k\n\n/-- The Pell formula from §4 of arXiv:2408.15000v1, on its nonexceptional range. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 2 ≤ n → (archerPellCyclicAvoiders n).ncard = archerPellNumber (n - 1)\n",
+    "state": "preparing",
+    "target_digest": "2ad6cee00ec9ea5e740c85be6e231e82a9304ad37d4d0d68838c7b6ff1becc2a"
+  },
+  "target_id": "proposition"
+}

@@ -24,6 +24,30 @@
           "value": "佩尔公式逐项确定这组双重模式回避条件下的计数，并给出$n\\ge 4$ 时的递推 $a_n=2a_{n-1}+a_{n-2}$。"
         }
       },
+      "review": {
+        "boundary_cases": "Section 4 leaves the starting size implicit. At n = 1 the only single cycle avoids both length-four patterns, with count one and P₀ = 0. At n = 2 the unique transposition gives P₁ = 1, and at n = 3 both three-cycles give P₂ = 2.",
+        "correspondence": {
+          "conclusion": "The proposition equates the finite set cardinality with the Pell sequence at n−1, using P₀ = 0, P₁ = 1 and the usual Pell recurrence.",
+          "correspondence": "One-line words are in bijection with the source permutations. The orbit criterion, exact pattern rank inequalities and exhaustive rotations select precisely the source class. The equality uses the original sequence index.",
+          "definitions": "The first list test realizes a bijection on [n]. The orbit word starts at 1. The next list test forces that orbit to visit every label. Strictly increasing indices and value comparisons express classical pattern occurrences.",
+          "hypotheses": "The size is a natural number at least two. The counted objects must each be a single cycle and satisfy the stated one-line and all-rotation avoidance conditions.",
+          "reviewer": "site-review-Ui671UrG6okL2YkKVt2a5fsXubkUaYM3HTnNmS1P9Y0",
+          "scope": "This registration covers the (2431, 1324) Pell assertion in the second paragraph of §4. The distinct Tetranacci, Padovan and decreasing-pattern entries have their own avoidance conditions and requested outputs.",
+          "source_statement": "In arXiv:2408.15000v1 §4, printed and PDF p. 15, the authors conjecture that the count for (2431, 1324) is Pell number n−1. Section 1, pp. 1–2, supplies both forms and the all-rotations convention."
+        },
+        "dependencies": "The frozen Lean uses Mathlib List rotation and Set.ncard. The set is a subset of the finite list of permutations of [1, …, n]. The mathematical credit for the later written result follows the cited fixed TrureTuring record.",
+        "domains": "The list test enumerates bijections of the labels 1 through n. Valid image indices are x−1 in a length-n list, so every orbit step remains in the label set and the default entry is unreachable.",
+        "evidence": {
+          "audit_sha256": "7a15f40ecd5d1c6336aa4809b5453744e8d9ed00e48dafb24a8d8d64f68c415d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8bfa27d40105de9db39d898000d057f5a73d3fca229051650541722306ccabc7"
+        },
+        "nonvacuity": "For every n ≥ 2 the cycle (1, 2, …, n) qualifies. Its one-line word (2, …, n, 1) has no 2431 occurrence. The circular order of any four labels is a rotation of increasing order and avoids 1324.",
+        "preparer": "site-publication-a1d185f9925eb9dd8af735e5ea2b07a20312a2b7",
+        "reviewer": "site-review-Ui671UrG6okL2YkKVt2a5fsXubkUaYM3HTnNmS1P9Y0",
+        "source_sha256": "dbffe13e769e7ad6b83e4076bb0bcdc2e9d6e82e0a224c6ea2b39efe5994c664",
+        "target_digest": "2ad6cee00ec9ea5e740c85be6e231e82a9304ad37d4d0d68838c7b6ff1becc2a"
+      },
       "source": {
         "authors": [
           "Kassie Archer",
@@ -38,7 +62,7 @@
         "revision": "a1d185f9925eb9dd8af735e5ea2b07a20312a2b7",
         "sha256": "dbffe13e769e7ad6b83e4076bb0bcdc2e9d6e82e0a224c6ea2b39efe5994c664"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "2ad6cee00ec9ea5e740c85be6e231e82a9304ad37d4d0d68838c7b6ff1becc2a"
     }
   }

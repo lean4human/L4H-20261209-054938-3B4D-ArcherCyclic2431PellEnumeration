@@ -9,5 +9,37 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-054938-3B4D-ArcherCyclic2431PellEnumeration",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For $n\\ge 2$, let $A_n^\\circ(2431;1324)$ be the set of single $n$-cycles $\\pi$ on $\\{1,\\ldots,n\\}$ whose one-line word $\\pi(1),\\ldots,\\pi(n)$ avoids $2431$ and for which every cyclic rotation of the cycle word $C(\\pi)=(1,\\pi(1),\\ldots,\\pi^{n-1}(1))$ avoids $1324$.\n\nDetermine whether $|A_n^\\circ(2431;1324)|=P_{n-1}$ for every $n\\ge 2$, where $P_0=0$, $P_1=1$, and $P_{j+2}=2P_{j+1}+P_j$ for $j\\ge 0$.",
+          "title": "Archer et al.’s Pell-number conjecture for cyclic permutations avoiding (2431; 1324)",
+          "value": "The Pell formula gives the count at every size and yields the recurrence $a_n=2a_{n-1}+a_{n-2}$ for $n\\ge 4$ for this simultaneous avoidance class."
+        },
+        "zh": {
+          "statement": "对 $n\\ge 2$，令 $A_n^\\circ(2431;1324)$ 为 $\\{1,\\ldots,n\\}$ 上满足以下条件的单个 $n$-循环 $\\pi$ 的集合。其单行表示 $\\pi(1),\\ldots,\\pi(n)$ 回避模式 $2431$，且循环字 $C(\\pi)=(1,\\pi(1),\\ldots,\\pi^{n-1}(1))$ 的每个循环移位都回避模式 $1324$。\n\n问是否对所有 $n\\ge 2$ 都有 $|A_n^\\circ(2431;1324)|=P_{n-1}$。佩尔数由 $P_0=0$、$P_1=1$ 和对 $j\\ge 0$ 的递推 $P_{j+2}=2P_{j+1}+P_j$ 定义。",
+          "title": "Archer 等人关于 (2431; 1324) 回避的循环排列佩尔数猜想",
+          "value": "佩尔公式逐项确定这组双重模式回避条件下的计数，并给出$n\\ge 4$ 时的递推 $a_n=2a_{n-1}+a_{n-2}$。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Kassie Archer",
+          "Ethan Borsh",
+          "Jensen Bridges",
+          "Christina Graves",
+          "Millie Jeske"
+        ],
+        "locator": "§4, p. 15, the Pell-number conjecture for (2431; 1324) in the second paragraph. The notation is defined in §1, p. 2.",
+        "path": "README.md",
+        "prior_credit": "Archer, Borsh, Bridges, Graves, and Jeske proposed the Pell formula in 2024. The fixed TrureTuring literature file Library/PermutationPatterns/archer2024pattern.md (commit 837f9c718ae0607cf45876459311ba4677717d22, lines 35–45) records the count sequence and credits Pan, arXiv:2409.17482, with the subsequent written proof for (2431; 1324).",
+        "revision": "a1d185f9925eb9dd8af735e5ea2b07a20312a2b7",
+        "sha256": "dbffe13e769e7ad6b83e4076bb0bcdc2e9d6e82e0a224c6ea2b39efe5994c664"
+      },
+      "state": "preparing",
+      "target_digest": "2ad6cee00ec9ea5e740c85be6e231e82a9304ad37d4d0d68838c7b6ff1becc2a"
+    }
+  }
 }
